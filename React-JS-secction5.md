@@ -51,3 +51,58 @@ export default function App() {
   )
 }
 ```
+
+## FlatList 上下にスクロールができるようにする
+> https://reactnative.dev/docs/flatlist#__docusaurus
+
+```
+import { StyleSheet, View, FlatList } import "react-native";
+import articles from ***;
+
+export default function App() {
+  const items = articles.map((article, index) => {
+    return (
+      <ListItem
+        imageURL={ article.urlToImage }
+        key={ index }
+      />
+    )
+  })
+  return (
+    <View style={ styles.container }>
+      <FlatList
+        data={ articles }
+        renderItem={({ item }) => (
+          <ListItem
+            imageURL={ item.urlToImage }
+          />
+        )}
+        keyExtractor={(item, index) => index.toString()}
+      />
+    </View>
+  )
+}
+```
+
+### SafeAreaView iPhone11時にデバイスにかぶらないように
+
+```
+import { StyleSheet, View, FlatList, SafeAreaView } import "react-native";
+import articles from ***;
+
+※上記続き
+    <View ❌
+    <SafeAreaView style={ styles.container }>
+      <FlatList
+        data={ articles }
+        renderItem={({ item }) => (
+          <ListItem
+            imageURL={ item.urlToImage }
+          />
+        )}
+        keyExtractor={(item, index) => index.toString()}
+      />
+    </SafeAreaView>
+```
+
+
