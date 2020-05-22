@@ -1,4 +1,5 @@
 ## useState
+function component で記載するために必要!
 **サンプル**
 ```
 import React, { useState } from 'react';
@@ -17,6 +18,7 @@ function Example() {
 }
 ```
 ## useEffectの使用
+component が mount されたタイミングで api を呼ぶため
 > https://ja.reactjs.org/docs/hooks-reference.html#useeffect
 ```
 import React, { useState, useEffect } from "react";
