@@ -6,14 +6,17 @@
 ## View
 ### Style
 ```
-flexDirection: "row" 横並び
+flexDirection: "row" 横並び / "column" 縦並び
 ```
 ```
-flexDirection: "column" 縦並び
+alignItem: "center" 中央 / "flex-start" 上に / "flex-end" 下に
 ```
+```
+justifyContent: "space-between" 間を開ける ※flexDirectionに対してどのように間を開けるかを定義する
+```
+
 文字数宣言
+
 ```
 numberOfLines{3}
 ```
-
-
