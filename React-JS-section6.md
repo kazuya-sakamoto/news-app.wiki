@@ -56,8 +56,8 @@ expo install expo-constants
 npm install axios
 ```
 
-```
 **api を叩く**
+```
 import React, { useState, useEffect } from "react";
 import axios from 'axios';
 
