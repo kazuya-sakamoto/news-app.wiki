@@ -31,8 +31,9 @@ export default function App() {
 }
 ```
 
-**header を消す
+**header を消す**
 ```
 <Stack.Screen name="Home" component={HomeScreen} / options={ headerShown: false }>
 ```
+
 
