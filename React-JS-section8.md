@@ -148,7 +148,76 @@ export default ArticleScreen = ({ route }) => {
 }
 ```
 
+## 下にタブボタンを作成する 
+> https://reactnavigation.org/docs/bottom-tab-navigator/
 
+**ClipScreen の作成**
+
+```
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import ClipScreen from '../screens/ClipScreen';
+
+
+const Tab = createBottomTabNavigator();
+
+const HomeStack = () => {
+  return (
+    <Stack.Navigator>
+    <Stack.Screen
+      name="Home"
+      component={ HomeScreen }
+      options={{ headerShown: false }}
+    />
+    <Stack.Screen
+      name="Article"
+      component={ ArticleScreen }
+    />
+  </Stack.Navigator>
+  )
+}
+
+const ClipStack = () => {
+  return (
+    <Stack.Navigator>
+      <Stack.Screen name="Clip" component={ ClipScreen }/>
+      <Stack.Screen name="Article" component={ ArticleScreen }/>
+    </Stack.Navigator>
+  )
+}
+
+export default AppNavigator = () => {
+  return (
+    <NavigationContainer>
+      <Tab.Navigator>
+        <Tab.Screen name="Home" component={ HomeStack }/>
+        <Tab.Screen name="Clip" component={ ClipStack }/>
+      </Tab.Navigator>
+    </NavigationContainer>
+  );
+}
+
+```
+
+## FontAwesome の導入
+
+```
+import { FontAwesome } from '@expo/vector-icons';
+
+const screenOption = ({ route }) => ({
+  tabBarIcon: ({ color, size }) => {
+    let iconName;
+
+    if (route.name === 'Home') {
+      iconName = "home";
+    } else if (route.name === 'Clip') {
+      iconName = "bookmark"
+    }
+
+    // You can return any component that you like here!
+    return <FontAwesome name={iconName} size={size} color={color} />;
+  },
+})
+```
 
 
 
