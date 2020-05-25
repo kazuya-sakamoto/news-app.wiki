@@ -87,13 +87,14 @@ store ------------ user ----- clips[]
 ```
 import { createStore, combineReducers } from 'redux';
 import userReducer from './reducers/user';
+import { composeWithDevTools } from  'redux-devtools-extension';
 
 // ツリー構造を作成する
 const rootReducer = combineReducers ({
   user: userReducer // 作成した userReducerを展開する
 })
 
-const store = createStore(rootReducer); //createStore rootを定義する
+const store = createStore(rootReducer, composeWithDevTools()); //createStore rootを定義する //デベロッパーツールのimport
 
 export default store;
 ```
@@ -121,4 +122,32 @@ export default function App() {
   );
 }
 ```
+
+## ADD_CLIP  DELETE_CLIP
+> https://react-redux.js.org/api/hooks
+**ArticleScreen.js**
+
+```
+import { useDispatch } from 'react-redux';
+import {addClip, deleteClip} from "../store/actions/user";
+
+export default ArticleScreen = ({ route }) => {
+  ...
+  const dispatch = userDispatch(); // dispatch を宣言する
+
+  return (
+    ......
+    <TouchableOpacity onPress{() => { dispatch(addClip({ clip: article })) }}> Action を Dispatch する。 Payload clip を渡す
+      <Text>AddClip</Text>
+    </TouchableOpacity>
+    <TouchableOpacity onPress{() =>  { dispatch(deleteClip({ clip: article })) }}>
+      <Text>DeleteClip</Text>
+    </TouchableOpacity>
+  )
+}
+```
+
+
+
+
 
