@@ -1,0 +1,124 @@
+# Redux
+
+**状態を管理するライブラリー**
+
+```
+**component** → **Action** (dispatch) → **Reducer** (New State) → **Store** → **component**
+                (Type / Payload)        (old State と Action を下に)  
+```
+
+### install 2つ
+```
+npm install redux react-redux
+```
+
+### Action の 実装
+
+1) Store フォルダー直下に, actions フォルダーを作成する
+2) actions フォルダー直下に, user.js を作成する
+
+**user.js**
+
+```
+// ! ADD CLIP Action
+export const addClip = ({ clip }) => {
+  return {
+    type: 'ADD_CLIP', //Type
+    clip, //Payload
+  }
+}
+
+// ! DELETE CLIP Action
+export const deleteClip = ({ clip }) => {
+  return {
+    type: 'DELETE_CLIP',
+    clip,
+  };
+};
+```
+
+### Reducer の 実装
+
+1) Store フォルダー直下に, reducers フォルダーを作成する
+2) reducers フォルダー直下に, user.js を作成する
+
+**user.js**
+
+```
+const initialState = { //初期値を設定
+  clips: []
+}
+
+const reducer = ( state = initialState, action ) => { //action と old State を受け取る
+  switch (action.type) {
+    case 'ADD_CLIP':
+      return {
+        ...state, //前回の state を 展開
+        clips: [...state.clips, action.clip] // (old states === state.clips) action.clip今回追加したいClip
+      };
+    case 'DELETE_CLIP':
+      return {
+        ...state,
+        clips: state.clips.filter(clip => clip.url !== action.clip.url), // filter 条件にあった新たな配列を返す
+      };
+    default:
+      return state;
+  }
+};
+
+export default reducer;
+
+```
+
+### Store の 実装
+
+1) Store フォルダー直下に, index.js ファイルを作成する
+
+```
+store ------------ user ----- clips[]
+              |
+               --- ...
+              |
+               --- ...
+```
+
+**index.js**
+
+```
+import { createStore, combineReducers } from 'redux';
+import userReducer from './reducers/user';
+
+// ツリー構造を作成する
+const rootReducer = combineReducers ({
+  user: userReducer // 作成した userReducerを展開する
+})
+
+const store = createStore(rootReducer); //createStore rootを定義する
+
+export default store;
+```
+**combineReducersとは**
+- 各reducerを呼び出して初期状態を取り出す
+- 初期状態をまとめて初期状態ツリーを作る
+- reducerの処理をまとめたcombination関数を返す
+
+**実際にアプリケーションで使えるようにする**
+
+
+**App.js**
+
+```
+import React from 'react';
+import AppNavigator from './navigation/AppNavigator'
+import { Provider } from 'react-redux'; //Provider 
+import store from './store'; //前回作成した store を import
+
+export default function App() {
+  return (
+    <Provider store={ store }>
+      <AppNavigator/>
+    </Provider>
+  );
+}
+```
+
