@@ -125,6 +125,7 @@ export default function App() {
 
 ## ADD_CLIP  DELETE_CLIP
 > https://react-redux.js.org/api/hooks
+
 **ArticleScreen.js**
 
 ```
